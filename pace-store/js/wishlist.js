@@ -1,0 +1,3 @@
+'use strict';
+function renderWishlist(){const host=$('#wishlistView');if(!wishlist.length){host.innerHTML='<div class="blank-state"><span class="blank-number">00 /</span><h2>NOTHING SAVED. YET.</h2><p>Good things are worth keeping around.</p><a href="index.html#shop" class="btn btn-dark">FIND YOUR FAVORITES ↗</a></div>';return;}host.innerHTML=`<div class="results-row"><span>${wishlist.length} SAVED ${wishlist.length===1?'PIECE':'PIECES'}</span></div><div class="product-grid">${wishlist.map(id=>getProduct(id)).filter(Boolean).map(productCard).join('')}</div>`;}
+document.addEventListener('DOMContentLoaded',renderWishlist);document.addEventListener('pace:wishlist',renderWishlist);
